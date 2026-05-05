@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>TOURGEST - OAuth</title>
+
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fbf7ef;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .card {
+      width: 430px;
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 7px 21px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h1 {
+      color: #00514c;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #4b5563;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      background: #f04b23;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 5px;
+    }
+
+    .token {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      word-break: break-word;
+      color: #334155;
+      text-align: left;
+      max-height: 120px;
+      overflow: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Login con Google correcto</h1>
+    <p id="message">Procesando token...</p>
+    <div id="tokenBox" class="token"></div>
+    <a class="btn" href="login.html">Volver al login</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+
+    const message = document.getElementById("message");
+    const tokenBox = document.getElementById("tokenBox");
+
+    if (token) {
+      localStorage.setItem("tourgest_token", token);
+      message.textContent = "Token OAuth guardado correctamente en localStorage.";
+      tokenBox.textContent = token;
+    } else {
+      message.textContent = "No se recibió token desde el backend.";
+      tokenBox.textContent = "Revisa OAuth2LoginSuccessHandler y la URL de redirección.";
+    }
+  </script>
+</body>
+</html>
